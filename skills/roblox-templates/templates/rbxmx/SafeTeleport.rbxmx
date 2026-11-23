@@ -1,6 +1,6 @@
 <roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" version="4">
 <Item class="ModuleScript" referent="RBX0"><Properties><string name="Name">SafeTeleport</string><ProtectedString name="Source"><![CDATA[-- SafeTeleport.lua — server teleports that retry, lock and report: lobbies → rounds, event dimensions, party servers.
--- version: 1
+-- version: 2
 -- use: ModuleScript in ServerScriptService (server only). The client only ASKS (portal touch, button remote);
 --      the server decides who goes where (check data, distance, cooldowns first — roblox-dev §2).
 --
@@ -25,10 +25,12 @@
 -- Client polish (optional): set a loading screen with TeleportService:SetTeleportGui(gui) in a LocalScript
 --   before the server sends, and fade out — matches the arrival screen (ReplicatedFirst) on the other place.
 -- Testing: since 2026-11-05 TeleportAsync runs in Studio Test/Team Test (destination opens as a new test
---   server; same experience only). In local Test game.JobId/PrivateServerId are empty; VIP-server teleports
---   fail in testing. https://devforum.roblox.com/t/test-teleports-in-studio/4977640
+--   server; same experience only). In local Test game.JobId/PrivateServerId are empty; in Team Test every
+--   server is private (PrivateServerId never empty, may differ from ReservedServerId); VIP-server teleports and
+--   GetPlayerPlaceInstanceAsync fail in testing → never detect "round server" by PrivateServerId; read the mode
+--   from GetArrivalData. https://devforum.roblox.com/t/test-teleports-in-studio/4977640
 --
--- changelog: v1 2026-11-06 first version (written for lyopz; pattern from Roblox TeleportService docs)
+-- changelog: v2 2026-11-23 Team Test testing notes (docs update). v1 2026-11-06 first version (written for lyopz; pattern from Roblox TeleportService docs)
 
 local Players = game:GetService("Players")
 local TeleportService = game:GetService("TeleportService")
