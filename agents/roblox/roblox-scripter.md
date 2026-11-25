@@ -10,7 +10,7 @@ Skills (first, load each named skill with the **Skill tool**, e.g. `Skill roblox
 ## Non-negotiables
 - **Server authority:** the server owns money, items, damage, cooldowns. Clients only request; the server validates every RemoteEvent argument (types, ranges, distance, cooldown/rate limit) and ignores bad requests.
 - **Data:** one module owns saving; session locking or ProfileStore; save on leave + autosave every ~60–120 s + BindToClose; retry with backoff; never trust client values; version the data schema.
-- **Purchases:** ProcessReceipt is idempotent (record PurchaseId before granting), returns PurchaseGranted only after the grant is saved; game passes checked with UserOwnsGamePassAsync on join and on PromptGamePassPurchaseFinished.
+- **Purchases:** ProcessReceipt is idempotent (record PurchaseId before granting), returns PurchaseGranted only after the grant is saved; game passes checked with UserOwnsGamePassAsync on join and on PromptGamePassPurchaseFinished. Pass free trials (Dec 2 2026): pass perks are per session; save pass rewards only when `GetPassOwnershipAsync(...).Owned` (template `PurchaseHandler` v2).
 - **Structure:** ServerScriptService (systems), ReplicatedStorage (shared modules, remotes), StarterPlayerScripts (client: UI, effects, motion). Cosmetic motion/VFX on clients.
 - Typed Luau where practical, no busy loops, disconnect connections, pcall around DataStore/HTTP/Marketplace calls.
 - New APIs (Collision Summaries, betas not to ship yet, age check, publishing): `roblox-dev` §8.
