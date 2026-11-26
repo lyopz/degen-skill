@@ -23,7 +23,7 @@ description: lyopz's Roblox monetization and shop playbook — what players spen
 | Horror / story | Revives, cosmetics, chapter early access | Small, impulse-priced |
 | RP / town | Houses, cars, VIP areas, cosmetics, private servers | Status + self-expression |
 
-Universal winners: **VIP pass** (perks bundle), **2x currency**, **auto-features**, **cosmetics (trails, auras, pet skins, titles)**, **private servers**, **starter pack**, **subscriptions/battle pass** for longer-term players.
+Universal winners: **VIP pass** (perks bundle), **2x currency**, **auto-features**, **cosmetics (trails, auras, pet skins, titles)**, **private servers**, **starter pack**, **subscriptions/battle pass** for longer-term players. Holiday events (2026-11-26): a ~14-day event pass with free + premium tracks (Kick a Lucky Block's Harvest Pass, [allthings.how](https://allthings.how/roblox-kick-for-lucky-block-thanksgiving-update/)) — sell premium per season as a developer product, keep a grace window to claim (template `SeasonPass`).
 
 ## 2. Product types (Roblox)
 - **Game pass** — one-time, permanent (VIP, 2x, auto-hatch, extra slots). Most revenue is usually here early.
